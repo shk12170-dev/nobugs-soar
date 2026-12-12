@@ -183,7 +183,7 @@ async function act(ev){{
   }}catch(e){{ msg.textContent='실패: '+e; }}
   b.disabled=false; setTimeout(load, 1500);
 }}
-async function close(id){{
+async function closeTicket(id){{
   msg.textContent=id+' 닫는 중…';
   const r=await fetch('/api/close',{{method:'POST',headers:{{'content-type':'application/json'}},
     body:JSON.stringify({{id}})}});
@@ -193,7 +193,7 @@ function stepHtml(s){{return `<div class="step ${{s.state}}">${{s.label}}</div>`
 function ticketHtml(t){{
   const steps=t.steps.map(stepHtml).join('');
   const canClose=(t.status==='restored');
-  const btn=canClose?`<button class=closebtn onclick="close('${{t.id}}')">⑥ 사람 확인(닫기)</button>`:'';
+  const btn=canClose?`<button class=closebtn onclick="closeTicket('${{t.id}}')">⑥ 사람 확인(닫기)</button>`:'';
   return `<div class=ticket><div class=head><b>${{t.id}}</b>
     <span class=badge>${{t.case_id}}</span>
     <span>출발지 ${{t.src_ip||'-'}}</span><span>계정 ${{t.username||'-'}}</span>
