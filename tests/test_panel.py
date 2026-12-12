@@ -141,3 +141,14 @@ def test_engine_client_sends_the_key_on_reads(monkeypatch):
     seen.clear()
     panel.EngineClient("http://127.0.0.1:1", "").tickets()
     assert "X-engine-key" not in seen[0]
+
+
+def test_close_button_does_not_call_a_name_shadowed_by_document():
+    # 인라인 onclick 안에서는 document의 속성이 먼저 찾아진다. 함수 이름이 close면 제어판 함수 대신
+    # document.close()가 불려 버튼이 조용히 아무 일도 하지 않는다(실제 시연에서 발견).
+    html = panel.render_page({})
+    assert "async function closeTicket(" in html
+    assert "onclick=\"closeTicket(" in html
+    for shadowed in ("close", "open", "write", "clear"):
+        assert f"onclick=\"{shadowed}(" not in html
+        assert f"async function {shadowed}(" not in html
